@@ -6,10 +6,10 @@ Shared rules, hooks and standards for agent-driven projects. One place to change
 
 - `global/`: rules and hooks for every repo on a machine. Install with `make install-global`.
 - `scripts/install-global.py`: the installer behind that target (merges, never overwrites).
-- `Makefile`: `make help` lists the targets; `make check` runs the tests.
   - `CLAUDE.md`: uv-only Python, Makefile standard pointer, commit-after-turn rule.
   - `settings.json`: Stop hook (commit after each turn) and PreToolUse hook (blocks `pip install`).
   - `hooks/commit-after-turn.sh`, `hooks/block-pip.sh`.
+- `Makefile`: `make help` lists the targets; `make check` runs the tests.
 - `steps/`: procedures agents follow. `create-project-from-boilerplate.md` is the step for starting a new repo.
 - `shared-standard/makefile-standard/`: the Makefile standard (`SKILL.md`), a reference Makefile, a change-detection script and checkmake config.
 
