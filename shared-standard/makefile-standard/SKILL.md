@@ -9,7 +9,7 @@ description: The Makefile standard for every project - uv for Python, changed-fi
 
 1. **Start from `templates/Makefile`.** Do not invent a new layout.
 2. **Every target has a `## description`.** `make help` must list all targets.
-3. **`.PHONY` every target that does not produce a file.**
+3. **Phony targets: one `.PHONY` line per target, placed directly below that target's rule.** Never a combined `.PHONY: a b c` line at the top. `scripts/check-phony.py` enforces this.
 4. **Python only through uv:** `uv sync --frozen`, `uv run`. Never `pip`.
 5. **Changed files only.** Checks run on `CHANGED`, computed by `scripts/changed-targets.sh`:
    - Locally: diff against `BASE` (default `origin/main`) plus uncommitted changes.
