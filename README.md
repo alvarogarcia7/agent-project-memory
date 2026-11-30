@@ -4,7 +4,9 @@ Shared rules, hooks and standards for agent-driven projects. One place to change
 
 ## Layout
 
-- `global/`: rules and hooks for every repo on a machine. Install once (see below).
+- `global/`: rules and hooks for every repo on a machine. Install with `make install-global`.
+- `scripts/install-global.py`: the installer behind that target (merges, never overwrites).
+- `Makefile`: `make help` lists the targets; `make check` runs the tests.
   - `CLAUDE.md`: uv-only Python, Makefile standard pointer, commit-after-turn rule.
   - `settings.json`: Stop hook (commit after each turn) and PreToolUse hook (blocks `pip install`).
   - `hooks/commit-after-turn.sh`, `hooks/block-pip.sh`.
@@ -14,11 +16,11 @@ Shared rules, hooks and standards for agent-driven projects. One place to change
 ## Install the global layer (per machine)
 
 ```sh
-mkdir -p ~/.claude/hooks
-cp global/hooks/*.sh ~/.claude/hooks/ && chmod +x ~/.claude/hooks/*.sh
-cp global/CLAUDE.md ~/.claude/CLAUDE.md   # merge by hand if you already have one
-# merge global/settings.json into ~/.claude/settings.json (keep your existing keys)
+make install-global     # installs into ~/.claude (override: make install-global CLAUDE_HOME=...)
+make check-global       # exits non-zero if the install is missing or out of date
 ```
+
+`install-global` copies the hooks, adds one managed block to `CLAUDE.md` (your own text is kept), and adds its hook entries to `settings.json` alongside whatever is already there. Each changed file is backed up first as `<file>.bak-agent-project-memory-<timestamp>`. Running it twice changes nothing.
 
 Hooks in `~/.claude/settings.json` apply to every session, so a new repo needs no setup.
 
