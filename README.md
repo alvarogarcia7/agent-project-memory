@@ -24,6 +24,15 @@ make check-global       # exits non-zero if the install is missing or out of dat
 
 Hooks in `~/.claude/settings.json` apply to every session, so a new repo needs no setup.
 
+## checkmake
+
+`make check` lints the Makefile with checkmake v0.3.2, using `shared-standard/makefile-standard/checkmake.ini` (body length 20 lines). Install it from the release page, check the SHA-256 against `checksums.txt`, and put it on your PATH:
+
+```sh
+curl -sSL -o checkmake https://github.com/checkmake/checkmake/releases/download/v0.3.2/checkmake-v0.3.2.linux.amd64   # or the darwin/arm64 asset
+chmod +x checkmake && install -m 755 checkmake ~/.local/bin/checkmake
+```
+
 ## Safety defaults
 
 - The commit hook commits locally only. It never pushes, never commits on `main`/`master`, and never stages `.env*`, `*.tokens` or files named `*secret*`.

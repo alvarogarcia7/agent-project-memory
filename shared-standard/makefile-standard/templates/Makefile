@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 .DEFAULT_GOAL := help
-.PHONY: help sync lint test check
+.PHONY: help all sync lint test check clean
 
 # Default base for "changed" detection. In GitLab MR pipelines, use the MR's diff base.
 BASE ?= $(if $(CI_MERGE_REQUEST_DIFF_BASE_SHA),$(CI_MERGE_REQUEST_DIFF_BASE_SHA),origin/main)
@@ -27,3 +27,8 @@ test: sync ## Run tests for changed Python files (all with FULL=1)
 	else uv run pytest $(CHANGED_PY); fi
 
 check: lint test ## Everything a merge request needs
+
+all: check ## Default build: same as check
+
+clean: ## Remove local caches (no effect on tracked files)
+	rm -rf .pytest_cache .ruff_cache

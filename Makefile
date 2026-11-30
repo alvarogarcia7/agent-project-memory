@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 .DEFAULT_GOAL := help
-.PHONY: help install-global check-global check hooks-test
+.PHONY: help all install-global check-global check hooks-test test clean
 
 CLAUDE_HOME ?= $(HOME)/.claude
 PY ?= python3
@@ -18,8 +18,17 @@ check-global: ## Exit non-zero if CLAUDE_HOME is missing or out of date
 hooks-test: ## Run the hook tests in a throwaway git repo
 	bash scripts/test-hooks.sh
 
-check: ## Syntax-check scripts and JSON, then run the hook tests
+all: check ## Default target: same as check
+
+test: hooks-test ## Alias for hooks-test
+
+clean: ## Remove local caches
+	rm -rf scripts/__pycache__
+
+check: ## Syntax-check scripts, JSON, Makefile lint, then the hook tests
 	bash -n global/hooks/*.sh scripts/*.sh shared-standard/makefile-standard/scripts/*.sh
 	$(PY) -m py_compile scripts/install-global.py
 	$(PY) -m json.tool global/settings.json >/dev/null
+	@command -v checkmake >/dev/null || { echo 'checkmake not found: see README'; exit 1; }
+	checkmake --config=shared-standard/makefile-standard/checkmake.ini Makefile
 	$(MAKE) hooks-test
