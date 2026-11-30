@@ -8,9 +8,9 @@
 
 ## Makefiles
 
-- Follow the standard in `makefile-standard` (`shared-standard/makefile-standard/SKILL.md` in agent-project-memory).
-- Start from its reference Makefile. Every target has a `## description` for `make help`.
-- Targets that check code run only on changed files (`scripts/changed-targets.sh`).
+- Projects get no Makefile. Run the standard with `shared-standard/makefile-standard/bin/std` from the project folder (`std help`, `std lint`, `std test`, `std check`).
+- Do not create or edit a project's Makefile unless the user asks for one.
+- Checks run only on changed files (`scripts/changed-targets.sh`).
 
 ## Commits
 

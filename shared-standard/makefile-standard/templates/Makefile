@@ -1,16 +1,20 @@
+# Standard Makefile. NOT copied into projects: run it with bin/std from a project folder.
+#   std lint      (from the project folder; make -C points at the project)
 SHELL := /bin/bash
 .SHELLFLAGS := -eu -o pipefail -c
 .DEFAULT_GOAL := help
+
+STANDARD := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
 
 # Default base for "changed" detection. In GitLab MR pipelines, use the MR's diff base.
 BASE ?= $(if $(CI_MERGE_REQUEST_DIFF_BASE_SHA),$(CI_MERGE_REQUEST_DIFF_BASE_SHA),origin/main)
 FULL ?=
 
-CHANGED := $(if $(FULL),FULL,$(shell scripts/changed-targets.sh "$(BASE)" 2>/dev/null))
+CHANGED := $(if $(FULL),FULL,$(shell $(STANDARD)/scripts/changed-targets.sh "$(BASE)" 2>/dev/null))
 CHANGED_PY := $(filter %.py,$(CHANGED))
 
 help: ## Show this help
-	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "%-12s %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_-]+:.*## ' $(lastword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*## "} {printf "%-12s %s\n", $$1, $$2}'
 .PHONY: help
 
 sync: ## Install locked dependencies with uv

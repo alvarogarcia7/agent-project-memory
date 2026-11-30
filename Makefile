@@ -28,6 +28,8 @@ check: ## Syntax-check scripts, JSON, Makefile lint, then the hook tests
 	$(PY) shared-standard/makefile-standard/scripts/check-phony.py Makefile
 	@command -v checkmake >/dev/null || { echo 'checkmake not found: see README'; exit 1; }
 	checkmake --config=shared-standard/makefile-standard/checkmake.ini Makefile
+	checkmake --config=shared-standard/makefile-standard/checkmake.ini shared-standard/makefile-standard/templates/Makefile
+	$(PY) shared-standard/makefile-standard/scripts/check-phony.py shared-standard/makefile-standard/templates/Makefile
 	$(MAKE) hooks-test
 .PHONY: check
 

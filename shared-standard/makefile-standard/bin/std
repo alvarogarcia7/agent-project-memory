@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Run the standard Makefile against the current project folder, so no Makefile is needed in the project.
+#   std help | std lint | std test | std check
+# Run from the project folder (or set PROJECT=/path/to/project).
+set -eu
+STD="$(cd "$(dirname "$0")/.." && pwd)"
+PROJECT="${PROJECT:-$PWD}"
+exec make -C "$PROJECT" -f "$STD/templates/Makefile" "$@"
